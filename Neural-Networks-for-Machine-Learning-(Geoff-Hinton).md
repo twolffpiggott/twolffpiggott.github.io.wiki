@@ -1,4 +1,4 @@
-# Final exam 
+# Exam reference 
 
 1. One regularization technique is to start with lots of connections in a neural network, and then remove those that are least useful to the task at hand (removing connections is the same as setting their weight to zero). Which of the following regularization techniques is best at removing connections that are least useful to the task that the network is trying to accomplish?
 * Early stopping
