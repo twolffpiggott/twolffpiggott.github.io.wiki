@@ -89,7 +89,7 @@ Suppose that w1=1,w2=−1.5,b=−0.5. What is the conditional probability P(h=1|
 ***
 
 12. Consider the following feed-forward neural network with one logistic hidden neuron and one linear output neuron. The input is given by x=1, the target is given by t=5, the input-to-hidden weight is given by w1=1.0986123, and the hidden-to-output weight is given by w2=4 (there are no bias parameters). If we are using the squared error cost then what is ∂Error∂w1, the derivative of the error with respect to w1? Remember that the squared error cost is defined by Error=12(y−t)2. Write down your answer with at least 3 digits after the decimal point.
-**-1.500*
+**-1.500**
 
 13. Suppose that we have trained a semantic hashing network on a large collection of images. We then present to the network four images: two dogs, a cat, and a car (shown below). The network produces four binary vectors:
 (a)(b)(c)(d)[0,1,1,1,0,0,1][1,0,0,0,1,0,1][1,0,0,0,1,1,1][1,0,0,1,1,0,0]
@@ -136,4 +136,4 @@ Remember what the purpose of a semantic hashing network is, and use your intuiti
 * The hidden layer is locally connected, i.e. it's connected to local regions of the input image.
 * The hidden layer is fully connected to the inputs.
 * The hidden layer is fully connected to the inputs and there are skip connections from inputs to output unit.
-* The hidden layer is a convolutional layer, i.e. it has local connections and weight sharing. **(checked)*
+* The hidden layer is a convolutional layer, i.e. it has local connections and weight sharing. **(checked)**
