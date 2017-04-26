@@ -53,8 +53,87 @@ Clarification: We're not assuming that the data is always linearly separable.
 7. You just trained a neural network for a classification task, using some weight decay for regularization. After training it for 20 minutes, you find that on the validation data it performs much worse than on the training data: on the validation data, it classifies 90% of the data cases correctly, while on the training data it classifies 99% of the data cases correctly. Also, you made a plot of the performance on the training data and the performance on the validation data, and that plot shows that at the end of those 20 minutes, the performance on the training data is improving while the performance on the validation data is getting worse.
 
 What would be a reasonble strategy to try next? Check all that apply.
-* Redo the training with fewer hidden units.
+* Redo the training with fewer hidden units. **(checked)**
 * Redo the training with less weight decay.
 * Redo the training with more hidden units.
-* Redo the training with more weight decay.
+* Redo the training with more weight decay. **(checked)**
 * Redo the training with more training time.
+
+***
+
+8. If the hidden units of a network are independent of each other, then it's easy to get a sample from the correct distribution, which is a very important advantage. For which systems, and under which conditions, are the hidden units independent of each other? Check all that apply.
+* For a Sigmoid Belief Network where the only connections are from hidden units to visible units (i.e. no hidden-to-hidden or visible-to-visible connections), when we don't condition on anything, the hidden units are independent of each other.
+* For a Sigmoid Belief Network where the only connections are from hidden units to visible units (i.e. no hidden-to-hidden or visible-to-visible connections), when we condition on the state of the visible units, the hidden units are independent of each other. **(checked)**
+* For a Restricted Boltzmann Machine, when we don't condition on anything, the hidden units are independent of each other.
+* For a Restricted Boltzmann Machine, when we condition on the state of the visible units, the hidden units are independent of each other. **(checked)**
+
+***
+
+9. What is the purpose of momentum?
+* The primary purpose of momentum is to speed up the learning. **(checked)**
+* The primary purpose of momentum is to prevent oscillating gradient estimates from causing vanishing or exploding gradients.
+* The primary purpose of momentum is to reduce the amount of overfitting.
+
+***
+
+10. Consider a Restricted Boltzmann Machine with 2 visible units v1,v2 and 1 hidden unit h. The visible units are connected to the hidden unit by weights w1,w2 and the hidden unit has a bias b. An illustration of this model is given below.
+The energy of this model is given by: E(v1,v2,h)=−w1v1h−w2v2h−bh. Recall that the joint probability P(v1,v2,h) is proportional to exp(−E(v1,v2,h)).
+Suppose that w1=1,w2=−1.5,b=−0.5. What is the conditional probability P(h=1|v1=0,v2=1)? Write down your answer with at least 3 digits after the decimal point.
+**0.119**
+
+***
+
+11. Consider the following feed-forward neural network with one logistic hidden neuron and one linear output neuron. The input is given by x=1, the target is given by t=5, the input-to-hidden weight is given by w1=1.0986123, and the hidden-to-output weight is given by w2=4 (there are no bias parameters). What is the cost incurred by the network when we are using the squared error cost? Remember that the squared error cost is defined by Error=12(y−t)2. Write down your answer with at least 3 digits after the decimal point.
+**2**
+
+***
+
+12. Consider the following feed-forward neural network with one logistic hidden neuron and one linear output neuron. The input is given by x=1, the target is given by t=5, the input-to-hidden weight is given by w1=1.0986123, and the hidden-to-output weight is given by w2=4 (there are no bias parameters). If we are using the squared error cost then what is ∂Error∂w1, the derivative of the error with respect to w1? Remember that the squared error cost is defined by Error=12(y−t)2. Write down your answer with at least 3 digits after the decimal point.
+**-1.500*
+
+13. Suppose that we have trained a semantic hashing network on a large collection of images. We then present to the network four images: two dogs, a cat, and a car (shown below). The network produces four binary vectors:
+(a)(b)(c)(d)[0,1,1,1,0,0,1][1,0,0,0,1,0,1][1,0,0,0,1,1,1][1,0,0,1,1,0,0]
+One may wonder which of these codes was produced from which of the images. Below, we've written four possible scenarios, and it's your job to select the most plausible one.
+Remember what the purpose of a semantic hashing network is, and use your intuition to solve this question. If you want to quantitatively compare binary vectors, use the number of different elements, i.e., the Manhattan distance. That is, if two binary vectors are [1,0,1] and [0,1,1] then their Manhattan distance is 2.
+* (a)(b)(c)(d)CatCarDog 2Dog 1
+* (a)(b)(c)(d)Dog 1CatCarDog 2
+* (a)(b)(c)(d)Dog 2Dog 1CarCat
+* (a)(b)(c)(d)CarDog 1Dog 2Cat **checked**
+
+***
+
+14. The following plots show training and testing error as a neural network is being trained (that is, error per epoch). Which of the following plots is an obvious example of overfitting occurring as the learning progresses?
+**plot with increasing test error after a stage but continuously decreasing training error**
+
+***
+
+15. Throughout this course, we used optimization routines such as gradient descent and conjugate gradients in order to learn the weights of a neural network. Two principal methods for optimization are online methods, where we update the parameters after looking at a single example, and full batch methods, where we update the parameters only after looking at all of the examples in the training set. Which of the following statements about online versus full batch methods are true? Check all that apply.
+* Full batch methods scale much more gracefully to large datasets.
+* Mini-batch optimization is where we use several examples for each update. This interpolates between online and full batch optimization. **(checked)**
+* Online methods scale much more gracefully to large datasets. **(checked)**
+* Full batch methods require us to compute the Hessian matrix (the matrix of second derivatives), whereas online methods approximate the Hessian, and refine this approximation as the optimization proceeds.
+* Online methods require the use of momentum, otherwise they will diverge. In full batch methods momentum is optional.
+
+***
+
+16. You have seen the concept of weight sharing, or weight tying appear throughout this course. For example, in dropout we combine an exponential number of neural networks with shared weights. In a convolutional neural network, each filter map involves using the same set of weights over different regions of the image. In the context of these models, which of the following statements about weight sharing is true?
+* Since ordinary convolutional neural networks and non-convolutional networks with dropout both use weight sharing, we can infer that convolutional networks will generalize well to new data because they will randomly drop out hidden units with probability 0.5.
+* Weight sharing implicitly causes models to prefer smaller weights. This means that it is equivalent to using weight decay and is therefore a form of regularization.
+* Weight sharing reduces the number of parameters that need to be learned and can therefore be seen as a form of regularization. **(checked)**
+* Weight sharing introduces noise into the gradients of a network. This makes it equivalent to using a Bayesian model, which will help prevent overfitting.
+
+***
+
+17. In which case is unsupervised pre-training most useful?
+* The data is linearly separable.
+* There is a lot of labeled data but very little unlabeled data.
+* The data is real-valued.
+* There is a lot of unlabeled data but very little labeled data. **(checked)**
+
+***
+
+18. Consider a neural network which operates on images and has one hidden layer and a single output unit. There are a number of possible ways to connect the inputs to the hidden units. In which case does the network have the smallest number of parameters? Assume that all other things (like the number of hidden units) are same.
+* The hidden layer is locally connected, i.e. it's connected to local regions of the input image.
+* The hidden layer is fully connected to the inputs.
+* The hidden layer is fully connected to the inputs and there are skip connections from inputs to output unit.
+* The hidden layer is a convolutional layer, i.e. it has local connections and weight sharing. **(checked)*
