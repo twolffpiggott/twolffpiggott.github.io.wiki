@@ -19,7 +19,7 @@
 
 However, that's not what we do in practice. Why not?
 * Correctly sampling the state of the hidden units, given the state of the visible units, is intractable.
-* That would lead to severe overfitting, which is exactly what we're trying to avoid by using unsupervised learning. **(checked)**
+* That would lead to severe overfitting, which is exactly what we're trying to avoid by using unsupervised learning. **(checked)** **incorrect**
 * High goodness (i.e. low energy) doesn't guarantee high probability.
 * The gradient of goodness for a configuration with respect to the model parameters is intractable to compute exactly.
 
@@ -63,9 +63,9 @@ What would be a reasonble strategy to try next? Check all that apply.
 
 8. If the hidden units of a network are independent of each other, then it's easy to get a sample from the correct distribution, which is a very important advantage. For which systems, and under which conditions, are the hidden units independent of each other? Check all that apply.
 * For a Sigmoid Belief Network where the only connections are from hidden units to visible units (i.e. no hidden-to-hidden or visible-to-visible connections), when we don't condition on anything, the hidden units are independent of each other.
-* For a Sigmoid Belief Network where the only connections are from hidden units to visible units (i.e. no hidden-to-hidden or visible-to-visible connections), when we condition on the state of the visible units, the hidden units are independent of each other. **(checked)**
+* For a Sigmoid Belief Network where the only connections are from hidden units to visible units (i.e. no hidden-to-hidden or visible-to-visible connections), when we condition on the state of the visible units, the hidden units are independent of each other. **(checked)** **incorrect?**
 * For a Restricted Boltzmann Machine, when we don't condition on anything, the hidden units are independent of each other.
-* For a Restricted Boltzmann Machine, when we condition on the state of the visible units, the hidden units are independent of each other. **(checked)**
+* For a Restricted Boltzmann Machine, when we condition on the state of the visible units, the hidden units are independent of each other. **(checked)** **incorrect?**
 
 ***
 
