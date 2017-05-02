@@ -1,5 +1,7 @@
-Taken from the Keras autoencoder tutorial at (https:  blog.keras.io building autoencoders in keras.html)
+Taken from the Keras autoencoder tutorial at (https:  blog.keras.io building autoencoders in keras.html).
 
+##Basic Autoencoder
+The following is the code needed to set up a basic autoencoder in Keras.
 ```python
 # import the necessary libraries
 from keras.layers import Input, Dense
