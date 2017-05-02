@@ -59,6 +59,6 @@ autoencoder.fit(x_train, x_train,
 # encode and reconstruct the test images using the encoder and decoder models
 encoded_imgs = encoder.predict(x_test)
 decoded_imgs = decoder.predict(encoded_imgs)
-
-
 ```
+
+## 
