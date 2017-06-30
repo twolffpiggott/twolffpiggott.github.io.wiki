@@ -1,5 +1,43 @@
+### parent html
+```html
+<html>
+
+ <head>
+  <title> Angular 2 quickstart </title>
+
+  <!-- 1. load libraries -->
+  <script src='node_modules/angular2/bundles/angular2-polyfills.js'></script>
+  <!-- and so on -->
+  
+  <!-- 2. configure systemjs -->
+  <script>
+   System.config({
+    packages: {
+     app: {
+      format: 'register',
+       defaultExtension: 'js'    
+     }
+    }
+  ;);
+  System.import('app/boot')
+        .then(null, consolte.error.bind(console));
+  </script>
+
+ </head>
+
+ <!-- 3. display the application -->
+ <body>
+  <my-app> Loading...</my-app>
+ </body>
+
+</html> 
+```
+
+
 ### courses.component.ts
 ```javascript
+// the ts extension for the parent file is because these are typescript files
+// typescript is a superset of javascript (slight abuse of terminology)
 import {Component} from 'angular2/core' //import component decorator from core angular module
 // decorators are functions
 
