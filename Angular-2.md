@@ -46,7 +46,9 @@ import {Component} from 'angular2/core' //import component decorator from core a
   selector: 'courses', // specifies a CSS selector for a host html element: looks for element with tag 'courses'
   template: '<h2>Courses</h2>' // html that will be inserted into the DOM when this component's view is rendered
 }) // template could also be put in a separate file
-export class CoursesComponent
+export class CoursesComponent { // define properties of components to be displayed in the template
+  title: string = 'The title of the courses page'; //in typescript we can set the type of componen
+}
 ```
 ### app.component.ts
 ```javascript
